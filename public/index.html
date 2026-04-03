@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ecce Home | Ev Dekorasyon & Aksesuar</title>
+  <meta name="description" content="Ecce Home – İzmir Çiğli'de mobilya, tablo, yapay ağaç ve aksesuar mağazası. Evinize özel dekorasyon çözümleri." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --orange: #E88B5A;
+      --dark: #1A1A1A;
+      --mid: #666666;
+      --light: #999999;
+      --bg: #FAFAFA;
+      --white: #FFFFFF;
+      --border: #F0F0F0;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--dark);
+      line-height: 1.6;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 24px;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px;
+    }
+    .nav-logo {
+      font-size: 20px; font-weight: 700; letter-spacing: -0.5px;
+      color: var(--dark); text-decoration: none;
+    }
+    .nav-logo span { color: var(--orange); }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a {
+      font-size: 14px; font-weight: 500; color: var(--mid);
+      text-decoration: none; transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--dark); }
+    .nav-cta {
+      background: var(--dark); color: white;
+      padding: 9px 20px; border-radius: 10px;
+      font-size: 14px; font-weight: 600; text-decoration: none;
+      transition: background 0.2s;
+    }
+    .nav-cta:hover { background: #333; }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center;
+      padding: 100px 24px 60px;
+      background: linear-gradient(160deg, #fff 0%, #FFF8F4 50%, #FFF 100%);
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 60% 50% at 50% 0%, rgba(232,139,90,0.08) 0%, transparent 70%);
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(232,139,90,0.1);
+      color: var(--orange); font-size: 13px; font-weight: 600;
+      padding: 6px 14px; border-radius: 100px;
+      margin-bottom: 24px;
+    }
+    .hero-badge::before { content: '✦'; font-size: 10px; }
+    h1 {
+      font-size: clamp(40px, 7vw, 72px);
+      font-weight: 700; line-height: 1.1;
+      letter-spacing: -2px; margin-bottom: 20px;
+      max-width: 760px;
+    }
+    h1 em { font-style: normal; color: var(--orange); }
+    .hero-sub {
+      font-size: clamp(16px, 2.5vw, 19px);
+      color: var(--mid); max-width: 520px;
+      margin-bottom: 40px; font-weight: 400;
+    }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+    .btn-primary {
+      background: var(--dark); color: white;
+      padding: 14px 28px; border-radius: 14px;
+      font-size: 15px; font-weight: 600; text-decoration: none;
+      display: inline-flex; align-items: center; gap: 8px;
+      transition: transform 0.15s, box-shadow 0.15s;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0,0,0,0.16); }
+    .btn-secondary {
+      background: white; color: var(--dark);
+      padding: 14px 28px; border-radius: 14px;
+      font-size: 15px; font-weight: 600; text-decoration: none;
+      display: inline-flex; align-items: center; gap: 8px;
+      border: 1.5px solid var(--border);
+      transition: border-color 0.2s;
+    }
+    .btn-secondary:hover { border-color: #ccc; }
+    .hero-scroll {
+      position: absolute; bottom: 36px; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 6px;
+      color: var(--light); font-size: 12px; font-weight: 500;
+      animation: bounce 2s infinite;
+    }
+    .hero-scroll svg { width: 20px; height: 20px; }
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(6px); }
+    }
+
+    /* CATEGORIES */
+    .section { padding: 100px 24px; max-width: 1100px; margin: 0 auto; }
+    .section-label {
+      font-size: 12px; font-weight: 600; letter-spacing: 1.5px;
+      text-transform: uppercase; color: var(--orange); margin-bottom: 12px;
+    }
+    .section-title {
+      font-size: clamp(28px, 4vw, 42px);
+      font-weight: 700; letter-spacing: -1px; margin-bottom: 16px;
+    }
+    .section-desc {
+      font-size: 16px; color: var(--mid); max-width: 480px; margin-bottom: 48px;
+    }
+    .categories-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+    .category-card {
+      background: white;
+      border-radius: 20px;
+      padding: 32px 24px;
+      border: 1.5px solid var(--border);
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+      cursor: default;
+    }
+    .category-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.08);
+      border-color: rgba(232,139,90,0.3);
+    }
+    .cat-icon {
+      width: 52px; height: 52px; border-radius: 14px;
+      background: rgba(232,139,90,0.1);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 24px; margin-bottom: 16px;
+    }
+    .cat-name {
+      font-size: 17px; font-weight: 700; margin-bottom: 6px;
+    }
+    .cat-desc { font-size: 13px; color: var(--mid); line-height: 1.5; }
+
+    /* WHY */
+    .why-bg { background: white; }
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+    }
+    .why-item {
+      padding: 28px;
+      border-radius: 18px;
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+    }
+    .why-num {
+      font-size: 32px; font-weight: 700; color: var(--orange);
+      margin-bottom: 12px; letter-spacing: -1px;
+    }
+    .why-title { font-size: 16px; font-weight: 700; margin-bottom: 6px; }
+    .why-desc { font-size: 14px; color: var(--mid); }
+
+    /* APP CTA */
+    .app-section {
+      background: var(--dark);
+      color: white;
+      padding: 100px 24px;
+      text-align: center;
+    }
+    .app-section .section-label { color: var(--orange); }
+    .app-section .section-title { color: white; margin: 0 auto 16px; }
+    .app-section .section-desc { color: rgba(255,255,255,0.6); margin: 0 auto 40px; }
+    .app-store-btn {
+      display: inline-flex; align-items: center; gap: 12px;
+      background: white; color: var(--dark);
+      padding: 14px 28px; border-radius: 14px;
+      font-size: 15px; font-weight: 600; text-decoration: none;
+      transition: transform 0.15s;
+    }
+    .app-store-btn:hover { transform: translateY(-2px); }
+    .app-store-btn svg { width: 24px; height: 24px; }
+
+    /* CONTACT */
+    .contact-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 48px; align-items: start;
+    }
+    .contact-info { display: flex; flex-direction: column; gap: 16px; }
+    .contact-item {
+      display: flex; align-items: flex-start; gap: 14px;
+      padding: 20px; background: white; border-radius: 16px;
+      border: 1.5px solid var(--border);
+      text-decoration: none; color: inherit;
+      transition: border-color 0.2s, transform 0.15s;
+    }
+    .contact-item:hover { border-color: var(--orange); transform: translateX(4px); }
+    .contact-icon {
+      width: 40px; height: 40px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px; flex-shrink: 0;
+    }
+    .contact-item-label { font-size: 11px; color: var(--light); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 3px; }
+    .contact-item-value { font-size: 15px; font-weight: 500; color: var(--dark); }
+
+    .hours-card {
+      background: white; border-radius: 20px;
+      border: 1.5px solid var(--border); padding: 28px;
+    }
+    .hours-title { font-size: 16px; font-weight: 700; margin-bottom: 20px; display: flex; align-items: center; gap: 8px; }
+    .hours-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 10px 0; border-bottom: 1px solid var(--border);
+      font-size: 14px;
+    }
+    .hours-row:last-child { border-bottom: none; }
+    .hours-day { color: var(--mid); }
+    .hours-time { font-weight: 600; }
+    .closed { color: #FF3B30!important; }
+
+    /* MAP EMBED */
+    .map-wrap {
+      border-radius: 20px; overflow: hidden;
+      border: 1.5px solid var(--border); height: 320px;
+      margin-top: 24px;
+    }
+    .map-wrap iframe { width: 100%; height: 100%; border: none; }
+
+    /* FOOTER */
+    footer {
+      background: var(--dark); color: rgba(255,255,255,0.5);
+      padding: 40px 24px; text-align: center; font-size: 13px;
+    }
+    footer strong { color: white; }
+    .footer-links { display: flex; justify-content: center; gap: 24px; margin-top: 12px; flex-wrap: wrap; }
+    .footer-links a { color: rgba(255,255,255,0.4); text-decoration: none; font-size: 13px; }
+    .footer-links a:hover { color: rgba(255,255,255,0.7); }
+
+    /* WHATSAPP FLOAT */
+    .wa-float {
+      position: fixed; bottom: 28px; right: 28px; z-index: 99;
+      background: #25D366; color: white;
+      width: 56px; height: 56px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      text-decoration: none; box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .wa-float:hover { transform: scale(1.1); box-shadow: 0 6px 30px rgba(37,211,102,0.5); }
+    .wa-float svg { width: 28px; height: 28px; }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .hero-actions { flex-direction: column; align-items: center; }
+      .btn-primary, .btn-secondary { width: 100%; max-width: 320px; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Ecce<span>Home</span></a>
+  <ul class="nav-links">
+    <li><a href="#kategoriler">Kategoriler</a></li>
+    <li><a href="#neden">Neden Biz?</a></li>
+    <li><a href="#iletisim">İletişim</a></li>
+  </ul>
+  <a href="https://wa.me/905323415007" class="nav-cta" target="_blank">Sipariş Ver</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">İzmir Çiğli'de Yaşayan Dekorasyon</div>
+  <h1>Evinize <em>karakter</em><br/>katın</h1>
+  <p class="hero-sub">Mobilyadan tabloya, yapay ağaçtan aksesuvara — evinizi yansıtan parçaları bir arada bulabileceğiniz mağaza.</p>
+  <div class="hero-actions">
+    <a href="https://wa.me/905323415007?text=Merhaba%2C%20sipari%C5%9F%20vermek%20istiyorum." class="btn-primary" target="_blank">
+      <svg viewBox="0 0 24 24" fill="currentColor" style="width:18px;height:18px"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      WhatsApp ile Sipariş
+    </a>
+    <a href="#kategoriler" class="btn-secondary">
+      Ürünleri Keşfet
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px;height:16px"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+  </div>
+  <div class="hero-scroll">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+    Aşağı kaydır
+  </div>
+</section>
+
+<!-- KATEGORİLER -->
+<section class="section" id="kategoriler">
+  <p class="section-label">Ürün Kategorileri</p>
+  <h2 class="section-title">Her köşe için<br/>doğru parça</h2>
+  <p class="section-desc">Geniş ürün yelpazemizle evinizin her odasına ruh katacak parçaları bulabilirsiniz.</p>
+  <div class="categories-grid">
+    <div class="category-card">
+      <div class="cat-icon">🛋️</div>
+      <div class="cat-name">Mobilya</div>
+      <p class="cat-desc">Sehpa, raf, koltuk ve daha fazlası. Sade ve şık tasarımlar.</p>
+    </div>
+    <div class="category-card">
+      <div class="cat-icon">🖼️</div>
+      <div class="cat-name">Tablo</div>
+      <p class="cat-desc">Duvarlarınıza anlam katacak özgün ve modern tablolar.</p>
+    </div>
+    <div class="category-card">
+      <div class="cat-icon">🌿</div>
+      <div class="cat-name">Yapay Ağaç</div>
+      <p class="cat-desc">Bakım gerektirmez, her zaman taze görünen doğal dokunuşlar.</p>
+    </div>
+    <div class="category-card">
+      <div class="cat-icon">✨</div>
+      <div class="cat-name">Aksesuar</div>
+      <p class="cat-desc">Mumluk, vazo, çerçeve ve ev dekorunu tamamlayan parçalar.</p>
+    </div>
+  </div>
+</section>
+
+<!-- NEDEN BİZ -->
+<div class="why-bg">
+  <section class="section" id="neden">
+    <p class="section-label">Neden Ecce Home?</p>
+    <h2 class="section-title">Fark yaratan<br/>detaylar</h2>
+    <div class="why-grid">
+      <div class="why-item">
+        <div class="why-num">01</div>
+        <div class="why-title">Özel Seçki</div>
+        <p class="why-desc">Her ürün titizlikle seçilir. Sıradan değil, karakterli parçalar mağazamızda yer bulur.</p>
+      </div>
+      <div class="why-item">
+        <div class="why-num">02</div>
+        <div class="why-title">Kolay Sipariş</div>
+        <p class="why-desc">iOS uygulamamız veya WhatsApp üzerinden kolayca sipariş verin, kapınıza gelsin.</p>
+      </div>
+      <div class="why-item">
+        <div class="why-num">03</div>
+        <div class="why-title">Yerinde Deneyim</div>
+        <p class="why-desc">Mağazamızı ziyaret ederek ürünleri yakından inceleyebilirsiniz.</p>
+      </div>
+      <div class="why-item">
+        <div class="why-num">04</div>
+        <div class="why-title">Özel Sipariş</div>
+        <p class="why-desc">Katalogda bulamadığınız özel ölçü veya renk talepleriniz için WhatsApp'tan ulaşın.</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- APP -->
+<div class="app-section">
+  <p class="section-label">Mobil Uygulama</p>
+  <h2 class="section-title" style="letter-spacing:-1px">Cebinizde mağaza</h2>
+  <p class="section-desc">Tüm ürünleri inceleyin, favorilerinizi kaydedin ve kolayca sipariş verin.</p>
+  <a href="https://apps.apple.com/tr" class="app-store-btn" target="_blank">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+    App Store'dan İndir
+  </a>
+</div>
+
+<!-- İLETİŞİM -->
+<section class="section" id="iletisim">
+  <p class="section-label">İletişim & Konum</p>
+  <h2 class="section-title">Bize ulaşın</h2>
+  <div class="contact-grid">
+    <div class="contact-info">
+      <a href="tel:+905323415007" class="contact-item">
+        <div class="contact-icon" style="background:rgba(91,155,213,0.1)">📞</div>
+        <div>
+          <div class="contact-item-label">Telefon</div>
+          <div class="contact-item-value">0532 341 50 07</div>
+        </div>
+      </a>
+      <a href="https://wa.me/905323415007" class="contact-item" target="_blank">
+        <div class="contact-icon" style="background:rgba(37,211,102,0.1)">💬</div>
+        <div>
+          <div class="contact-item-label">WhatsApp</div>
+          <div class="contact-item-value">Hemen mesaj gönderin</div>
+        </div>
+      </a>
+      <a href="https://instagram.com/eccehome_" class="contact-item" target="_blank">
+        <div class="contact-icon" style="background:rgba(193,53,132,0.1)">📸</div>
+        <div>
+          <div class="contact-item-label">Instagram</div>
+          <div class="contact-item-value">@eccehome_</div>
+        </div>
+      </a>
+      <a href="http://maps.apple.com/?q=Ecce+Home+Çiğli+İzmir" class="contact-item" target="_blank">
+        <div class="contact-icon" style="background:rgba(232,139,90,0.1)">📍</div>
+        <div>
+          <div class="contact-item-label">Adres</div>
+          <div class="contact-item-value">Ataşehir Mah. 8211/9. Sk. 11/C, Çiğli / İzmir</div>
+        </div>
+      </a>
+    </div>
+
+    <div>
+      <div class="hours-card">
+        <div class="hours-title">🕐 Çalışma Saatleri</div>
+        <div class="hours-row"><span class="hours-day">Pazartesi</span><span class="hours-time">09:30 – 19:00</span></div>
+        <div class="hours-row"><span class="hours-day">Salı</span><span class="hours-time">09:30 – 19:00</span></div>
+        <div class="hours-row"><span class="hours-day">Çarşamba</span><span class="hours-time">09:30 – 19:00</span></div>
+        <div class="hours-row"><span class="hours-day">Perşembe</span><span class="hours-time">09:30 – 19:00</span></div>
+        <div class="hours-row"><span class="hours-day">Cuma</span><span class="hours-time">09:30 – 19:00</span></div>
+        <div class="hours-row"><span class="hours-day">Cumartesi</span><span class="hours-time">10:00 – 19:00</span></div>
+        <div class="hours-row"><span class="hours-day">Pazar</span><span class="hours-time closed">Kapalı</span></div>
+      </div>
+      <div class="map-wrap">
+        <iframe
+          src="https://maps.google.com/maps?q=Ecce+Home+Cigli+Izmir&output=embed"
+          loading="lazy"
+          allowfullscreen
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <strong>Ecce Home</strong> &copy; 2024 — Tüm hakları saklıdır.
+  <div class="footer-links">
+    <a href="https://instagram.com/eccehome_" target="_blank">Instagram</a>
+    <a href="https://wa.me/905323415007" target="_blank">WhatsApp</a>
+    <a href="tel:+905323415007">0532 341 50 07</a>
+  </div>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<a href="https://wa.me/905323415007?text=Merhaba%2C%20bir%20konuda%20yard%C4%B1m%20almak%20istiyorum." class="wa-float" target="_blank" title="WhatsApp ile iletişim">
+  <svg viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+</body>
+</html>
